@@ -14,20 +14,35 @@
     "ze0EJ0BUOYM"
   ];
 
-  const MODE = "youtube_single";
+  const STORAGE_KEY = "paradise_companion_queue_v1";
 
-  const lastId = sessionStorage.getItem("lastSongId");
-  let candidates = SONGS;
-  if (SONGS.length > 1 && lastId) {
-    candidates = SONGS.filter((songId) => songId !== lastId);
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
   }
 
-  const id = candidates[Math.floor(Math.random() * candidates.length)];
-  sessionStorage.setItem("lastSongId", id);
+  function getNextSongId() {
+    let queue = [];
+    try {
+      queue = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      queue = [];
+    }
 
-  const urls = {
-    youtube_single: `https://www.youtube.com/watch?v=${id}`
-  };
+    if (!Array.isArray(queue) || queue.length === 0) {
+      queue = shuffleArray(SONGS);
+    }
 
-  location.replace(urls[MODE]);
+    const nextId = queue.shift();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(queue));
+    return nextId;
+  }
+
+  const id = getNextSongId();
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  location.replace(url);
 </script>
