@@ -3,7 +3,28 @@
 <title>...</title>
 <script>
   const PLAYLIST = "PLL02i9ABW3WM";
-  const SONGS = ["id1","id2","id3","id4","id5","id6","id7","id8","id9"];
-  const pick = SONGS[Math.floor(Math.random() * SONGS.length)];
-  location.replace(`https://music.youtube.com/watch?v=${pick}&list=${PLAYLIST}`);
+  // نفس ترتيب البلايليست بالضبط
+  const SONGS = [
+    "-9axz-8omaA",
+    "NbJ7p0qtmHk",
+    "Xn4IdApc2CY",
+    "pzqWOMbtV-U",
+    "0_PCqqCZBg4",
+    "_XTcbUDFgww",
+    "_twJLtWEC2o",
+    "DFfl5ZrW0_c",
+    "ze0EJ0BUOYM"
+  ];
+
+  // جرّب بهالترتيب: "music_index" ثم "youtube_index" ثم "music_single"
+  const MODE = "music_index";
+
+  const i = Math.floor(Math.random() * SONGS.length);
+  const id = SONGS[i];
+  const urls = {
+    music_index:   `https://music.youtube.com/watch?v=${id}&list=${PLAYLIST}&index=${i + 1}`,
+    youtube_index: `https://www.youtube.com/watch?v=${id}&list=${PLAYLIST}&index=${i + 1}`,
+    music_single:  `https://music.youtube.com/watch?v=${id}`
+  };
+  location.replace(urls[MODE]);
 </script>
