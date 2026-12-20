@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>...</title>
+<script>
+  const PLAYLIST = "PLL02i9ABW3WM";
+  const SONGS = ["id1","id2","id3","id4","id5","id6","id7","id8","id9"];
+  const pick = SONGS[Math.floor(Math.random() * SONGS.length)];
+  location.replace(`https://music.youtube.com/watch?v=${pick}&list=${PLAYLIST}`);
+</script>
