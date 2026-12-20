@@ -1,9 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>...</title>
+<title>Paradise Companion</title>
 <script>
-  const PLAYLIST = "PLL02i9ABW3WM";
-  // نفس ترتيب البلايليست بالضبط
   const SONGS = [
     "-9axz-8omaA",
     "NbJ7p0qtmHk",
@@ -16,15 +14,20 @@
     "ze0EJ0BUOYM"
   ];
 
-  // جرّب بهالترتيب: "music_index" ثم "youtube_index" ثم "music_single"
-  const MODE = "music_index";
+  const MODE = "youtube_single";
 
-  const i = Math.floor(Math.random() * SONGS.length);
-  const id = SONGS[i];
+  const lastId = sessionStorage.getItem("lastSongId");
+  let candidates = SONGS;
+  if (SONGS.length > 1 && lastId) {
+    candidates = SONGS.filter((songId) => songId !== lastId);
+  }
+
+  const id = candidates[Math.floor(Math.random() * candidates.length)];
+  sessionStorage.setItem("lastSongId", id);
+
   const urls = {
-    music_index:   `https://music.youtube.com/watch?v=${id}&list=${PLAYLIST}&index=${i + 1}`,
-    youtube_index: `https://www.youtube.com/watch?v=${id}&list=${PLAYLIST}&index=${i + 1}`,
-    music_single:  `https://music.youtube.com/watch?v=${id}`
+    youtube_single: `https://www.youtube.com/watch?v=${id}`
   };
+
   location.replace(urls[MODE]);
 </script>
